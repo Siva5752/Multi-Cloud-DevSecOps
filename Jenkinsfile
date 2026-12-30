@@ -24,18 +24,25 @@ pipeline {
 
         stage('Docker Build') {
             steps {
-                sh '/Docker/host/bin/docker.exe build -t multi-cloud-devsecops:v1 -f docker/Dockerfile .'
+                sh '/Docker/host/bin/docker.exe build -t multi-cloud-devsecops:v4 -f docker/Dockerfile .'
             }
         }
+
+        stage('Trivy Security Scan') {
+            steps {
+                sh 'trivy image multi-cloud-devsecops:v4'
+            }
+        }
+
     }
 
     post {
         success {
-            echo 'CI/CD Pipeline completed successfully!'
+            echo 'DevSecOps CI/CD Pipeline completed successfully!'
         }
 
         failure {
-            echo 'CI/CD Pipeline failed. Check the logs.'
+            echo 'Pipeline failed. Check the logs.'
         }
     }
 }

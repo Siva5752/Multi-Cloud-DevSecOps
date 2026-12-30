@@ -30,15 +30,15 @@ pipeline {
 
         stage('Trivy Security Scan') {
             steps {
-                sh 'trivy image multi-cloud-devsecops:v4'
+                sh 'trivy image --format json --output trivy-report.json multi-cloud-devsecops:v4'
             }
         }
-
     }
 
     post {
         success {
             echo 'DevSecOps CI/CD Pipeline completed successfully!'
+            archiveArtifacts artifacts: 'trivy-report.json', fingerprint: true
         }
 
         failure {

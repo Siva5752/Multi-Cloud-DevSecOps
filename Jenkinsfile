@@ -24,7 +24,7 @@ pipeline {
 
         stage('Docker Build') {
             steps {
-                sh 'docker build -t multi-cloud-devsecops:v1 -f docker/Dockerfile .'
+                sh '/Docker/host/bin/docker.exe build -t multi-cloud-devsecops:v1 -f docker/Dockerfile .'
             }
         }
     }

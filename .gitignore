@@ -27,3 +27,4 @@ secrets/
 *.tfstate.*
 *.tfvars
 !*.tfvars.example
+*.tar
